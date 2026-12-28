@@ -1,44 +1,45 @@
 # Repository Daily Report
 
-- **報告日期：** 2026-12-27
-- **分支：** `main`
-- **追蹤分支：** `origin/main`
-- **Remote：** `https://github.com/leveger0903/copilot-with-automatic`
-- **HEAD：** `53184ae2ada8cca9d851e72aded519b599da3b66`
-- **工作樹：** 報告更新前乾淨；本次更新後會產生 `daily-report.md` 的未提交變更
-- **分支差異：** 本地與遠端均指向相同的可見 HEAD
-- **Repository 類型：** shallow clone，可見歷史僅包含目前的單一提交
+- **Report date:** 2026-12-28
+- **Branch:** `main`
+- **Tracking branch:** `origin/main`
+- **Remote:** `https://github.com/leveger0903/copilot-with-automatic`
+- **HEAD:** `3c8112e0d53cf874c3c6f7a8e69f6d459f0039b1`
+- **Working tree:** Clean
+- **Branch status:** Local `main` and `origin/main` point to the same HEAD; no ahead or behind commits
+- **Repository history:** Shallow clone with one visible commit
 
-## Repository 狀態
+## Repository Status
 
-- `main` 與 `origin/main` 均指向最新可見提交 `53184ae`。
-- 報告更新前沒有暫存、未追蹤或未提交的變更。
-- 可見的本地歷史中只有 1 筆提交，因此無法檢視更早的 parent history。
+- No staged, unstaged, or untracked changes.
+- The repository is on `main`.
+- The local branch matches `origin/main`.
+- The latest visible commit is `3c8112e`.
 
-## 近期變更
+## Recent Changes
 
-目前唯一可見的提交為：
+The only visible commit in the current shallow history is:
 
-| 項目 | 內容 |
+| Item | Detail |
 | --- | --- |
-| Commit | `53184ae2ada8cca9d851e72aded519b599da3b66` |
+| Commit | `3c8112e0d53cf874c3c6f7a8e69f6d459f0039b1` |
 | Subject | `chore: automated update via Copilot CLI [skip ci]` |
 | Author | `github-actions[bot]` |
-| 日期 | 2026-12-26 06:29:50 UTC |
-| 變更檔案 | 4 |
-| 變更規模 | 121 行新增 |
+| Date | 2026-12-27 06:20:07 UTC |
+| Changed files | 4 |
+| Change size | 121 insertions |
 
-此提交包含：
+This commit added or updated:
 
-| 檔案 | 變更摘要 |
+| File | Summary |
 | --- | --- |
-| `.github/workflows/copilot-cron.yml` | 新增每日排程、手動觸發與 Copilot CLI 自動執行流程。 |
-| `.gitignore` | 新增 macOS Finder 與其他隱藏檔案的忽略規則。 |
-| `README.md` | 新增 Repository 標題與 Copilot 測試說明。 |
-| `daily-report.md` | 新增或更新每日狀態與近期變更報告。 |
+| `.github/workflows/copilot-cron.yml` | Added scheduled and manually triggered Copilot CLI automation. |
+| `.gitignore` | Added repository ignore rules. |
+| `README.md` | Added the repository title and Copilot test description. |
+| `daily-report.md` | Added or refreshed the repository status report. |
 
-## Automation 摘要
+## Automation Summary
 
-`.github/workflows/copilot-cron.yml` 使用 UTC `30 0 * * *` 排程（台灣時間每日 08:30），並保留 `workflow_dispatch` 手動觸發。
+The workflow runs at UTC `30 0 * * *` (08:30 Taiwan time) and also supports manual `workflow_dispatch` runs.
 
-流程使用 Node.js 22 安裝全域 `@github/copilot`，透過 `COPILOT_GITHUB_TOKEN` / `GH_TOKEN` 執行 Copilot CLI，並禁止 `shell(rm)` 與 force push。若產生變更，GitHub Actions bot 會提交並推送 `[skip ci]` 的自動更新。
+It installs Node.js 22 and global `@github/copilot`, executes the Copilot CLI with the repository PAT, denies `shell(rm)` and forced pushes, and commits and pushes `[skip ci]` updates when generated files change.
